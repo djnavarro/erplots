@@ -155,7 +155,12 @@ requirements:
 - `er_style_summary_pvalue()` (the default) – a formatted p-value from
   the model's
   [`er_summary()`](https://erplots.djnavarro.net/reference/er_model_interface.md)
-  result.
+  result. If the result also names the test that produced it (its
+  `p_value_test` field), the name is shown in parentheses after the
+  p-value, e.g. "p=0.003 (LRT)". To request a different test from a
+  model that supports one, pass it through
+  [`er_plot_add_summary()`](https://erplots.djnavarro.net/reference/er_plot_add_summary.md)'s
+  `summary_args`, e.g. `summary_args = list(test = "lrt")`.
 
 - `er_style_summary_n()` – observation counts. Doesn't have to originate
   from a fitted model at all.

@@ -1,5 +1,29 @@
 # Changelog
 
+## erplots 0.2.2
+
+### New features
+
+- [`er_plot_add_summary()`](https://erplots.djnavarro.net/reference/er_plot_add_summary.md)
+  can now show a likelihood ratio test p-value in place of the Wald
+  p-value: a model’s \[er_summary()\] method may accept a `test`
+  argument (passed via `summary_args`) and report which test it used via
+  a new `p_value_test` field, which
+  [`er_style_summary_pvalue()`](https://erplots.djnavarro.net/reference/er_style_summary.md)
+  shows next to the p-value, e.g. “p=0.003 (LRT)”
+  ([\#28](https://github.com/djnavarro/erplots/issues/28)).
+- [`er_plot_add_quantiles()`](https://erplots.djnavarro.net/reference/er_plot_add_quantiles.md)
+  and [`er_vpc()`](https://erplots.djnavarro.net/reference/er_vpc.md)
+  gain an `include_placebo` argument to omit the placebo bin
+  ([\#26](https://github.com/djnavarro/erplots/issues/26),
+  [@oelashkar-exelixis](https://github.com/oelashkar-exelixis)).
+- [`er_plot_add_model()`](https://erplots.djnavarro.net/reference/er_plot_add_model.md)
+  now accepts a `newdata` element in `predict_args` to supply your own
+  prediction grid, instead of failing with a “matched by multiple actual
+  arguments” error
+  ([\#27](https://github.com/djnavarro/erplots/issues/27),
+  [@oelashkar-exelixis](https://github.com/oelashkar-exelixis)).
+
 ## erplots 0.2.1
 
 CRAN release: 2026-10-23
@@ -11,12 +35,6 @@ CRAN release: 2026-10-23
   yet on CRAN, but `tests/testthat/test-tte-model-sync.R` calls it
   directly, which CRAN’s checks flagged as an undeclared dependency once
   `ertte` became available on their check machines.
-
-### New features
-
-- [`er_plot_add_quantiles()`](https://erplots.djnavarro.net/reference/er_plot_add_quantiles.md)
-  gains an `include_placebo` argument to omit the placebo bin from the
-  quantile layer.
 
 ## erplots 0.2.0
 

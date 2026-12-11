@@ -21,7 +21,7 @@ overlay in the er_tte() grammar (er_tte_add_model()).
 
     <a class="navbar-brand me-2" href="../index.html">erplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -168,6 +168,13 @@ exposure coefficient). A model with no single privileged parameter
 return <code>NULL</code> here rather than picking an arbitrary term –
 <code><a href="er_style_summary.html">er_style_summary_pvalue()</a></code> already treats <code>NULL</code> as "nothing to
 show".</p></li>
+<li><p><code>p_value_test</code>: an optional short string naming the test behind
+<code>p_value</code> (e.g. <code>"Wald"</code> or <code>"LRT"</code>). When present,
+<code><a href="er_style_summary.html">er_style_summary_pvalue()</a></code> shows it after the p-value so that
+plots using different tests aren't confused with one another.
+A method that offers a choice of test should accept it as an
+extra argument (conventionally <code>test</code>, e.g. <code>"wald"</code> or <code>"lrt"</code>),
+which callers supply via <code><a href="er_plot_add_summary.html">er_plot_add_summary()</a></code>'s <code>summary_args</code>.</p></li>
 <li><p><code>coefficients</code>: a tibble/data frame with one row per model parameter,
 for builders (e.g. <code><a href="er_style_summary.html">er_style_summary_coefficients()</a></code>) that display
 more than a single p-value. Columns follow this package's snake_case

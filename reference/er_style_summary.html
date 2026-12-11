@@ -11,7 +11,7 @@ goodness-of-fit statistics, or observation counts."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">erplots</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -208,7 +208,12 @@ implement, including how to write a custom builder of your own.</p>
 
 <p>Each builder draws a different kind of annotation, with its own
 data requirements:</p><ul><li><p><code>er_style_summary_pvalue()</code> (the default) – a formatted p-value
-from the model's <code><a href="er_model_interface.html">er_summary()</a></code> result.</p></li>
+from the model's <code><a href="er_model_interface.html">er_summary()</a></code> result. If the result also names the
+test that produced it (its <code>p_value_test</code> field), the name is shown
+in parentheses after the p-value, e.g. "p=0.003 (LRT)". To request a
+different test from a model that supports one, pass it through
+<code><a href="er_plot_add_summary.html">er_plot_add_summary()</a></code>'s <code>summary_args</code>, e.g.
+<code>summary_args = list(test = "lrt")</code>.</p></li>
 <li><p><code>er_style_summary_n()</code> – observation counts. Doesn't have to
 originate from a fitted model at all.</p></li>
 <li><p><code>er_style_summary_coefficients()</code> – one line per row of the

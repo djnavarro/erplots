@@ -110,6 +110,16 @@ er_predict_survival(model, newdata, time_grid, conf_level = 0.95, ...)
     [`er_style_summary_pvalue()`](https://erplots.djnavarro.net/reference/er_style_summary.md)
     already treats `NULL` as "nothing to show".
 
+  - `p_value_test`: an optional short string naming the test behind
+    `p_value` (e.g. `"Wald"` or `"LRT"`). When present,
+    [`er_style_summary_pvalue()`](https://erplots.djnavarro.net/reference/er_style_summary.md)
+    shows it after the p-value so that plots using different tests
+    aren't confused with one another. A method that offers a choice of
+    test should accept it as an extra argument (conventionally `test`,
+    e.g. `"wald"` or `"lrt"`), which callers supply via
+    [`er_plot_add_summary()`](https://erplots.djnavarro.net/reference/er_plot_add_summary.md)'s
+    `summary_args`.
+
   - `coefficients`: a tibble/data frame with one row per model
     parameter, for builders (e.g.
     [`er_style_summary_coefficients()`](https://erplots.djnavarro.net/reference/er_style_summary.md))
