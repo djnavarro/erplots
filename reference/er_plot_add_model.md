@@ -49,7 +49,11 @@ er_plot_add_model(
 
   A named list of additional arguments forwarded to
   [`er_predict()`](https://erplots.djnavarro.net/reference/er_model_interface.md)
-  when generating model-based predictions.
+  when generating model-based predictions. If it contains `newdata`,
+  that data frame is used as the prediction grid in place of the one
+  erplots generates (no strata crossing or reference-covariate filling
+  is applied), so it must include the exposure column and, when the
+  layer is stratified, the strata column.
 
 - ...:
 

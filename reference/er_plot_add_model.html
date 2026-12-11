@@ -111,7 +111,11 @@ to <code>0.95</code>.</p></dd>
 
 <dt id="arg-predict-args">predict_args<a class="anchor" aria-label="anchor" href="#arg-predict-args"></a></dt>
 <dd><p>A named list of additional arguments forwarded to
-<code><a href="er_model_interface.html">er_predict()</a></code> when generating model-based predictions.</p></dd>
+<code><a href="er_model_interface.html">er_predict()</a></code> when generating model-based predictions. If it contains
+<code>newdata</code>, that data frame is used as the prediction grid in place of
+the one erplots generates (no strata crossing or reference-covariate
+filling is applied), so it must include the exposure column and, when
+the layer is stratified, the strata column.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
