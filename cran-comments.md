@@ -16,8 +16,10 @@ breaking changes:
 
 * Local: Ubuntu 24.04, R 4.6.1 (`R CMD check --as-cran`) -- 0 errors, 0
   warnings, 0 notes.
-* GitHub Actions: ubuntu-latest (R-devel/release/oldrel-1),
-  windows-latest (R-release), macos-latest/arm64 (R-release) -- TO CONFIRM
+* GitHub Actions (`R-CMD-check.yaml`, run on 2026-12-11,
+  <https://github.com/djnavarro/erplots/actions/runs/48708950900>):
+  ubuntu-latest (R-devel/release/oldrel-1), windows-latest (R-release),
+  macos-latest/arm64 (R-release): all pass.
 * R-hub (`R-hub` workflow, run on 2026-12-11,
   <https://github.com/djnavarro/erplots/actions/runs/48707622219>):
   * `windows` (R-devel), `macos-arm64` (R-devel), `ubuntu-clang`
