@@ -87,7 +87,9 @@ never affects the built plot**:
   `"continuous"`; mean + exact Poisson interval for `"count"`). Bins the
   exposure variable via `cut_exposure_quantile()`; `bins`/`ties`/
   `quantile_type`/`labeller` control that call and are local to this
-  layer (see `er_plot_add_groups()`'s own note below).
+  layer; `include_placebo = FALSE` drops the placebo bin after the
+  cutpoints are computed (`er_vpc()` has the same argument, applied to both
+  observed and simulated layers) (see `er_plot_add_groups()`'s own note below).
 - **`er_plot_add_data()`** -- raw-data layer. Singleton. Two mutually
   exclusive structural families selected by which builder is passed as
   `style` (see "Builder system" below): `"overlay"` (raw points/hexbins
@@ -141,7 +143,9 @@ Four generics, defined in `R/er-generics.R`. Full contract in
 below.
 
 A method may rely on caller-supplied extra arguments being forwarded:
-`er_plot_add_model()`'s `predict_args`, `er_plot_add_summary()`'s
+`er_plot_add_model()`'s `predict_args` (a `newdata` element there replaces
+the generated prediction grid wholesale: no strata crossing or
+reference-covariate filling), `er_plot_add_summary()`'s
 `summary_args`, and `er_vpc_add_simulated()`'s `simulate_args` are each
 named lists spliced (via `rlang::exec()`) into the corresponding
 generic call, for a model-specific argument with no slot in the fixed
@@ -171,6 +175,10 @@ to `er_summary()` (previously called with no arguments at all, despite
   (unrecognized keys are permitted and ignored by built-ins):
   - `p_value` (scalar or `NULL`): a single headline p-value, only when
     the model has one unambiguous candidate coefficient.
+  - `p_value_test` (string or `NULL`): names the test behind `p_value`
+    (e.g. `"Wald"`/`"LRT"`); `er_style_summary_pvalue()` appends it in
+    parentheses. A method offering a choice of test takes it as a `test`
+    argument, reached via `er_plot_add_summary()`'s `summary_args`.
   - `coefficients` (tibble/data frame or `NULL`): one row per model
     parameter, snake_case columns (`term`, optional `label`, `estimate`,
     optional `std_error`/`statistic`/`p_value`/`conf_low`/`conf_high`).

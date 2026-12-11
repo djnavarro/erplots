@@ -32,7 +32,12 @@
 #' data requirements:
 #'
 #' * `er_style_summary_pvalue()` (the default) -- a formatted p-value
-#'   from the model's [er_summary()] result.
+#'   from the model's [er_summary()] result. If the result also names the
+#'   test that produced it (its `p_value_test` field), the name is shown
+#'   in parentheses after the p-value, e.g. "p=0.003 (LRT)". To request a
+#'   different test from a model that supports one, pass it through
+#'   [er_plot_add_summary()]'s `summary_args`, e.g.
+#'   `summary_args = list(test = "lrt")`.
 #' * `er_style_summary_n()` -- observation counts. Doesn't have to
 #'   originate from a fitted model at all.
 #' * `er_style_summary_coefficients()` -- one line per row of the
@@ -109,7 +114,12 @@ er_style_summary_pvalue <- function(data, config, stratify, exposure, response, 
   if (is.null(config$p_value) || stratify) return(list())
 
   corner <- names(sort(config$corner_distance)[4])
-  summary_data <- tibble::tibble(lbl = theme$format_p(config$p_value))
+  lbl <- theme$format_p(config$p_value)
+  test_label <- config$summary$p_value_test
+  if (is.character(test_label) && length(test_label) == 1L && !is.na(test_label)) {
+    lbl <- paste0(lbl, " (", test_label, ")")
+  }
+  summary_data <- tibble::tibble(lbl = lbl)
   x_left  <- inset
   x_right <- 1 - inset
   y_top   <- 1 - inset

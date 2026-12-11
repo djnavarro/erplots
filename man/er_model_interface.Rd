@@ -77,6 +77,13 @@ exposure coefficient). A model with no single privileged parameter
 return \code{NULL} here rather than picking an arbitrary term --
 \code{\link[=er_style_summary_pvalue]{er_style_summary_pvalue()}} already treats \code{NULL} as "nothing to
 show".
+\item \code{p_value_test}: an optional short string naming the test behind
+\code{p_value} (e.g. \code{"Wald"} or \code{"LRT"}). When present,
+\code{\link[=er_style_summary_pvalue]{er_style_summary_pvalue()}} shows it after the p-value so that
+plots using different tests aren't confused with one another.
+A method that offers a choice of test should accept it as an
+extra argument (conventionally \code{test}, e.g. \code{"wald"} or \code{"lrt"}),
+which callers supply via \code{\link[=er_plot_add_summary]{er_plot_add_summary()}}'s \code{summary_args}.
 \item \code{coefficients}: a tibble/data frame with one row per model parameter,
 for builders (e.g. \code{\link[=er_style_summary_coefficients]{er_style_summary_coefficients()}}) that display
 more than a single p-value. Columns follow this package's snake_case

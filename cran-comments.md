@@ -2,28 +2,22 @@
 
 ## Summary
 
-This is a patch release (0.2.1), fixing the `WARN` currently reported on
-the CRAN checks page for 0.2.0 (`Check: for unstated dependencies in
-'tests', '::' or ':::' import not declared from: 'ertte'`).
+This is a small patch release (0.2.2), following 0.2.1. It adds three backwards-compatible features, with no
+breaking changes:
 
-`ertte` was deliberately dropped from `Suggests` before the 0.2.0
-submission because it wasn't yet on CRAN at the time (see that release's
-own `cran-comments.md`), but `tests/testthat/test-tte-model-sync.R` --
-a `skip_if_not_installed("ertte")`-gated integration test file -- calls
-`ertte::` directly. That was silently fine while `ertte` was GitHub-only
-and absent from CRAN's check machines; now that `ertte` 0.1.1 is on CRAN,
-their machines install and run it, surfacing the undeclared dependency.
-This release re-adds `ertte` to `Suggests` (no `Remotes:` entry needed,
-since it's on CRAN) -- no other code changes.
+* `er_style_summary_pvalue()` can label which test its p-value comes from,
+  so a model's `er_summary()` method can offer a likelihood ratio test in
+  addition to a Wald test.
+* `er_plot_add_quantiles()` and `er_vpc()` gain an `include_placebo`
+  argument.
+* `er_plot_add_model()` accepts a user-supplied `newdata` in `predict_args`.
 
 ## Test environments
 
-* Local: Ubuntu 24.04, R 4.6.1 (`R CMD check --as-cran`), with `ertte`
-  0.1.0 installed -- confirms `tests/testthat/test-tte-model-sync.R`
-  passes against a real `ertte` fit now that the dependency is declared.
+* Local: Ubuntu 24.04, R 4.6.1 (`R CMD check --as-cran`)
 * GitHub Actions: ubuntu-latest (R-devel/release/oldrel-1),
-  windows-latest (R-release), macos-latest/arm64 (R-release)
-* win-builder (R-devel, R-release): `Status: OK`, 0 errors/warnings/notes.
+  windows-latest (R-release), macos-latest/arm64 (R-release) -- TO CONFIRM
+* win-builder (R-devel, R-release) -- TO RUN
 
 ## R CMD check results
 
@@ -31,11 +25,8 @@ since it's on CRAN) -- no other code changes.
 
 ## Downstream dependencies
 
-`erglm` and `emaxnls` depend on `erplots` via `Suggests`; `ertte` depends
-on `erplots` via `Suggests` too, and `erplots` now depends on `ertte` via
-`Suggests` in the same direction (both sides declared, no cycle issue
-since neither is a hard dependency). `revdepcheck::revdep_check()`
-against this submission's source: 0 new problems for all three.
+`erglm`, `emaxnls` and `ertte` depend on `erplots` via `Suggests`.
+`revdepcheck::revdep_check()` -- TO RUN against this submission's source.
 
 Thank you for your consideration.
 

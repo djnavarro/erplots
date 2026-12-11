@@ -1,3 +1,18 @@
+# erplots 0.2.2
+
+## New features
+
+* `er_plot_add_summary()` can now show a likelihood ratio test p-value in
+  place of the Wald p-value: a model's [er_summary()] method may accept a
+  `test` argument (passed via `summary_args`) and report which test it used
+  via a new `p_value_test` field, which `er_style_summary_pvalue()` shows
+  next to the p-value, e.g. "p=0.003 (LRT)" (#28).
+* `er_plot_add_quantiles()` and `er_vpc()` gain an `include_placebo`
+  argument to omit the placebo bin (#26, @oelashkar-exelixis).
+* `er_plot_add_model()` now accepts a `newdata` element in `predict_args`
+  to supply your own prediction grid, instead of failing with a "matched by
+  multiple actual arguments" error (#27, @oelashkar-exelixis).
+
 # erplots 0.2.1
 
 ## Bug fixes
@@ -7,11 +22,6 @@
   on CRAN, but `tests/testthat/test-tte-model-sync.R` calls it directly,
   which CRAN's checks flagged as an undeclared dependency once `ertte`
   became available on their check machines.
-
-## New features
-
-* `er_plot_add_quantiles()` gains an `include_placebo` argument to omit the
-  placebo bin from the quantile layer.
 
 # erplots 0.2.0
 

@@ -118,7 +118,12 @@ Each builder draws a different kind of annotation, with its own
 data requirements:
 \itemize{
 \item \code{er_style_summary_pvalue()} (the default) -- a formatted p-value
-from the model's \code{\link[=er_summary]{er_summary()}} result.
+from the model's \code{\link[=er_summary]{er_summary()}} result. If the result also names the
+test that produced it (its \code{p_value_test} field), the name is shown
+in parentheses after the p-value, e.g. "p=0.003 (LRT)". To request a
+different test from a model that supports one, pass it through
+\code{\link[=er_plot_add_summary]{er_plot_add_summary()}}'s \code{summary_args}, e.g.
+\code{summary_args = list(test = "lrt")}.
 \item \code{er_style_summary_n()} -- observation counts. Doesn't have to
 originate from a fitted model at all.
 \item \code{er_style_summary_coefficients()} -- one line per row of the

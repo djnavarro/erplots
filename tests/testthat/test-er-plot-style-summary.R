@@ -349,3 +349,40 @@ test_that("er_style_summary_n() accepts label styling args and stores them as ae
   expect_equal(out_custom$aes_params$colour, "green")
   expect_equal(out_custom$aes_params$fill, "grey")
 })
+
+test_that("er_style_summary_pvalue() shows the test named by p_value_test, and summary_args reaches er_summary()", {
+  # a model whose er_summary() method offers a choice of test via `test`
+  er_summary.er_test_lrt_model <- function(model, test = "wald", ...) {
+    if (identical(test, "lrt")) {
+      list(p_value = 0.003, p_value_test = "LRT")
+    } else {
+      list(p_value = 0.197, p_value_test = "Wald")
+    }
+  }
+  registerS3method("er_summary", "er_test_lrt_model", er_summary.er_test_lrt_model)
+  mod <- structure(list(), class = "er_test_lrt_model")
+
+  label_for <- function(summary_args) {
+    plt <- er_plot(er_test_data, aucss, ae1) |>
+      er_plot_add_summary(model = mod, summary_args = summary_args)
+    out <- er_style_summary_pvalue(
+      data = plt$data, config = plt$layer$summary$config,
+      stratify = plt$layer$summary$stratify, exposure = plt$exposure,
+      response = plt$response, strata = plt$strata, theme = plt$theme
+    )
+    out$data$lbl
+  }
+
+  expect_equal(label_for(list()), "p=0.197 (Wald)")
+  expect_equal(label_for(list(test = "lrt")), "p=0.003 (LRT)")
+
+  # a model that doesn't name its test keeps the plain label
+  plt <- er_plot(er_test_data, aucss, ae1) |> er_plot_add_summary()
+  plt$layer$summary$config$p_value <- 0.01
+  out <- er_style_summary_pvalue(
+    data = plt$data, config = plt$layer$summary$config,
+    stratify = FALSE, exposure = plt$exposure, response = plt$response,
+    strata = plt$strata, theme = plt$theme
+  )
+  expect_equal(out$data$lbl, "p=0.010")
+})

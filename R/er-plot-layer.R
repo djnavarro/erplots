@@ -173,7 +173,7 @@
   # those of `include_placebo = TRUE`
   if (!include_placebo) {
     binned <- binned |>
-      dplyr::filter(exposure_bins != "Placebo")
+      dplyr::filter(.data$exposure_bins != "Placebo")
   }
 
   # visual distance from corners, identical to `.layer_summary()`'s own
