@@ -26,7 +26,8 @@ breaking changes:
 ## Downstream dependencies
 
 `erglm`, `emaxnls` and `ertte` depend on `erplots` via `Suggests`.
-`revdepcheck::revdep_check()` -- TO RUN against this submission's source.
+`revdepcheck::revdep_check()` against this submission's source: 0 new
+problems for all three.
 
 Thank you for your consideration.
 
