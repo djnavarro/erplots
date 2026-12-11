@@ -29,7 +29,11 @@ breaking changes:
     suggests" condition -- expected for any package with a
     `VignetteBuilder`, not an `erplots` bug (same result, same
     explanation, as the 0.2.0 submission's R-hub run).
-* win-builder (R-devel, R-release) -- TO RUN
+* win-builder (submitted 2026-12-11 via `devtools::check_win_devel()`/
+  `check_win_release()`): R-devel (2026-12-10 r91053) and R-release
+  (4.6.2) both `Status: OK`, 0 errors, 0 warnings, 0 notes
+  (<https://win-builder.r-project.org/gx9N4cr64G8y/00check.log>,
+  <https://win-builder.r-project.org/XaUqtJvySwcQ/00check.log>).
 
 ## R CMD check results
 
