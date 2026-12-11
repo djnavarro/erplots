@@ -17,6 +17,7 @@ er_plot_add_quantiles(
   ties = "upward",
   quantile_type = 7,
   labeller = NULL,
+  include_placebo = TRUE,
   ...
 )
 ```
@@ -54,6 +55,14 @@ er_plot_add_quantiles(
   [`cut_exposure_quantile()`](https://erplots.djnavarro.net/reference/cut_quantile.md)
   to control how the exposure variable is split into bins – see its
   documentation for what each controls.
+
+- include_placebo:
+
+  Logical; whether to show the placebo bin in this layer. Defaults to
+  `TRUE`. If `FALSE`, the placebo bin is omitted from this layer only;
+  the remaining bins are unchanged. Placebo observations are those with
+  an exposure of exactly zero, so this has no effect when the exposure
+  variable contains no zeros.
 
 - ...:
 

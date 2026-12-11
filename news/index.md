@@ -2,6 +2,8 @@
 
 ## erplots 0.2.1
 
+CRAN release: 2026-10-23
+
 ### Bug fixes
 
 - `ertte` is back in `Suggests` (no `Remotes:` needed now that it’s on
@@ -9,6 +11,12 @@
   yet on CRAN, but `tests/testthat/test-tte-model-sync.R` calls it
   directly, which CRAN’s checks flagged as an undeclared dependency once
   `ertte` became available on their check machines.
+
+### New features
+
+- [`er_plot_add_quantiles()`](https://erplots.djnavarro.net/reference/er_plot_add_quantiles.md)
+  gains an `include_placebo` argument to omit the placebo bin from the
+  quantile layer.
 
 ## erplots 0.2.0
 

@@ -21,6 +21,7 @@ er_vpc(
   ties = "upward",
   quantile_type = 7,
   labeller = NULL,
+  include_placebo = TRUE,
   conf_level = 0.95,
   probs = c(0.1, 0.5, 0.9),
   seed = NULL
@@ -85,6 +86,15 @@ er_vpc(
   [`cut_exposure_quantile()`](https://erplots.djnavarro.net/reference/cut_quantile.md)'s
   attributes on the observed layer's own binned column) rather than
   re-resolving them, so both sides always stay in sync.
+
+- include_placebo:
+
+  Logical; whether to show the placebo bin (observations with an
+  exposure of exactly zero) in both the observed and simulated layers.
+  Defaults to `TRUE`. If `FALSE`, placebo rows are dropped from both
+  layers, and the remaining bins are unchanged. Only relevant when
+  `plot_by` is the exposure variable itself and contains zeros;
+  otherwise it has no effect.
 
 - conf_level:
 
